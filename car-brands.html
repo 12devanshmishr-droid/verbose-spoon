@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marque — Luxury &amp; Performance Car Brands</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #0b0b0d;
+    --panel: #131316;
+    --text: #ede9e3;
+    --muted: #8f8b84;
+    --accent: #8c1c13;
+    --steel: #3a3a3f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', serif;
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* Sidebar */
+  #sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--steel);
+    padding: 2rem 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+  }
+
+  #sidebar h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+
+  #sidebar .tagline {
+    padding: 0 1.5rem;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    font-family: 'Oswald', sans-serif;
+  }
+
+  #brandList { list-style: none; }
+
+  #brandList li button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-left: 3px solid transparent;
+    color: var(--muted);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 0.65rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  #brandList li button:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+  }
+
+  #brandList li button.active {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: rgba(140,28,19,0.12);
+  }
+
+  /* Main content */
+  main {
+    flex: 1;
+    padding: 4rem 5vw;
+    max-width: 900px;
+  }
+
+  .odometer {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    opacity: 0.9;
+  }
+
+  .brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-top: 0.5rem;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1rem 0 2.5rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta-row span {
+    border-left: 2px solid var(--steel);
+    padding-left: 0.7rem;
+  }
+
+  .meta-row span:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .lede {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+    padding-left: 1.2rem;
+    margin-bottom: 2.2rem;
+    line-height: 1.6;
+  }
+
+  .history p {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: #d4d0c8;
+    margin-bottom: 1.3rem;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .models {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .model-card {
+    background: var(--panel);
+    border: 1px solid var(--steel);
+    padding: 1rem 1.1rem;
+  }
+
+  .model-card .model-name {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .model-card .model-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .defines {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    border-top: 1px solid var(--steel);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+
+  .defines strong { color: var(--text); }
+
+  /* Mobile nav toggle */
+  #mobileToggle {
+    display: none;
+  }
+
+  @media (max-width: 800px) {
+    body { flex-direction: column; }
+
+    #sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+      padding: 1.2rem 0;
+      border-right: none;
+      border-bottom: 1px solid var(--steel);
+    }
+
+    #brandList {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.3rem;
+      padding: 0 1rem;
+    }
+
+    #brandList li button {
+      white-space: nowrap;
+      border-left: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.5rem 0.9rem;
+    }
+
+    #brandList li button.active {
+      border-left: none;
+      border-bottom-color: var(--accent);
+    }
+
+    #sidebar h1, #sidebar .tagline { padding: 0 1rem; }
+
+    main { padding: 2.5rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <h1>Marque</h1>
+  <div class="tagline">Luxury &amp; Performance, Since Origin</div>
+  <ul id="brandList"></ul>
+</aside>
+
+<main>
+  <div class="odometer" id="odYear"></div>
+  <div class="brand-name" id="bName"></div>
+  <div class="meta-row" id="bMeta"></div>
+  <p class="lede" id="bLede"></p>
+
+  <div class="history" id="bHistory"></div>
+
+  <div class="section-label">Signature Models</div>
+  <div class="models" id="bModels"></div>
+
+  <div class="defines" id="bDefines"></div>
+</main>
+
+<script>
+const BRANDS = [
+  {
+    name: "Ferrari",
+    country: "Italy",
+    founded: 1939,
+    founder: "Enzo Ferrari",
+    lede: "Born from a racing team, not a road-car company — Ferrari built cars to fund the track, and never quite stopped.",
+    history: [
+      "Enzo Ferrari founded Scuderia Ferrari in 1929 as a racing team fielding Alfa Romeos, not as a car manufacturer. It wasn't until 1939, after a falling-out with Alfa Romeo, that Enzo struck out to build cars under his own name — and even then, road cars were initially a means to fund his true passion: Grand Prix racing.",
+      "The first car to wear the Ferrari badge, the 125 S, appeared in 1947. Throughout the 1950s and 60s, Ferrari's road cars and race cars were barely separated by philosophy — customers were essentially buying detuned racers, and the brand's reputation was forged on circuits like Le Mans and in Formula 1, where Scuderia Ferrari remains the only team to have competed in every season since the championship began in 1950.",
+      "In 1969, Fiat acquired a controlling stake, giving Ferrari the capital to expand production while Enzo retained control of the racing division until his death in 1988. The brand has since balanced exclusivity with growth, deliberately capping annual production to preserve desirability — a strategy virtually unique among automakers who typically chase volume."
+    ],
+    models: [
+      { name: "250 GTO", desc: "1962 — among the most valuable cars ever sold at auction" },
+      { name: "F40", desc: "1987 — the last car personally approved by Enzo Ferrari" },
+      { name: "SF90 Stradale", desc: "Ferrari's first series-production plug-in hybrid" }
+    ],
+    defines: "<strong>What defines it:</strong> A racing pedigree that predates the road cars themselves, the Prancing Horse badge, and a philosophy that motorsport success justifies the brand's existence."
+  },
+  {
+    name: "Lamborghini",
+    country: "Italy",
+    founded: 1963,
+    founder: "Ferruccio Lamborghini",
+    lede: "Founded, legend has it, out of spite — a tractor magnate's complaint to Enzo Ferrari that went badly, and a rival brand was born.",
+    history: [
+      "Ferruccio Lamborghini had already built a fortune manufacturing tractors and industrial equipment when he became a Ferrari customer. As the story goes, he complained to Enzo Ferrari about clutch issues on his cars and was dismissively told to stick to tractors. Insulted, Ferruccio resolved to build a better grand tourer himself, founding Automobili Lamborghini in 1963.",
+      "From the outset, Lamborghini positioned itself as the more avant-garde alternative to Ferrari — favoring dramatic, angular styling over classical Italian curves. The Miura (1966) is widely credited as the first true supercar, moving the engine to a mid-mounted position behind the driver, a layout that became the template for the entire segment.",
+      "The Countach, unveiled in 1974, cemented Lamborghini's identity with its wedge shape and scissor doors — a design language the brand has never fully abandoned. Volkswagen Group (via Audi) acquired Lamborghini in 1998, bringing engineering discipline and financial stability while the brand retained its reputation for the most extroverted designs in the segment."
+    ],
+    models: [
+      { name: "Miura", desc: "1966 — widely regarded as the first modern supercar" },
+      { name: "Countach", desc: "1974 — defined the wedge-shaped supercar silhouette" },
+      { name: "Aventador", desc: "The last Lamborghini V12 built without hybrid assistance" }
+    ],
+    defines: "<strong>What defines it:</strong> Aggressive, angular design, scissor doors, naturally aspirated V12s, and a founding myth rooted in rivalry with Ferrari."
+  },
+  {
+    name: "Porsche",
+    country: "Germany",
+    founded: 1931,
+    founder: "Ferdinand Porsche",
+    lede: "Began as an engineering consultancy that designed the Volkswagen Beetle before ever building a car under its own name.",
+    history: [
+      "Ferdinand Porsche established his engineering firm in Stuttgart in 1931, initially designing vehicles for other manufacturers — most famously the Volkswagen Beetle, commissioned by the German government in the 1930s. The Porsche name didn't appear on a car until 1948, with the Porsche 356, developed by Ferdinand's son Ferry Porsche using many Beetle-derived components.",
+      "The 911, introduced in 1963, became the brand's defining product — a rear-engined sports car that has been continuously refined, generation after generation, for over six decades while retaining its fundamental silhouette and layout. This continuity is almost unheard of in the industry, where most nameplates are reinvented or discontinued within a decade or two.",
+      "Porsche has also built a formidable motorsport record, particularly at Le Mans, where it holds the record for most overall wins by any manufacturer. In more recent decades, the brand expanded into SUVs (Cayenne, 2002) and sedans (Panamera, 2009) — commercially essential moves that funded continued development of the sports car lineup, despite initial skepticism from purists."
+    ],
+    models: [
+      { name: "911", desc: "Continuously produced since 1963, the brand's defining nameplate" },
+      { name: "959", desc: "1986 — a technological showcase decades ahead of its time" },
+      { name: "Taycan", desc: "Porsche's first fully electric production car" }
+    ],
+    defines: "<strong>What defines it:</strong> The unbroken 911 lineage, rear-engine layout, understated design that evolves rather than reinvents, and an unmatched Le Mans record."
+  },
+  {
+    name: "Aston Martin",
+    country: "United Kingdom",
+    founded: 1913,
+    founder: "Lionel Martin & Robert Bamford",
+    lede: "Named for a hillclimb race in Aston Clinton — and forever associated with a fictional spy who made it famous worldwide.",
+    history: [
+      "Lionel Martin and Robert Bamford founded the company in London in 1913, combining Martin's success racing at the Aston Clinton hillclimb with the Bamford & Martin partnership name. The brand struggled financially for decades, changing ownership numerous times through the 20th century — a pattern of near-collapse and rescue that has defined much of its history.",
+      "Aston Martin's fortunes shifted dramatically in 1964 when the DB5 appeared in the James Bond film Goldfinger, equipped with fictional gadgets that became as iconic as the car itself. The association with Bond has persisted across six decades of films, giving Aston Martin a cultural cachet disproportionate to its small production volumes.",
+      "Despite the glamour, the company has faced repeated financial crises, including several bankruptcies. A consortium including former F1 executive Lawrence Stroll took a controlling stake in 2020, injecting capital and steering the brand toward Formula 1 involvement and a broader model lineup, including its first SUV, the DBX."
+    ],
+    models: [
+      { name: "DB5", desc: "1963 — immortalized by James Bond in Goldfinger" },
+      { name: "Vanquish", desc: "A flagship grand tourer blending handbuilt craftsmanship and V12 power" },
+      { name: "Valkyrie", desc: "A hypercar co-developed with Red Bull's F1 design team" }
+    ],
+    defines: "<strong>What defines it:</strong> British handcrafted grand tourers, a cinematic association with James Bond, and a history of financial peril offset by relentless brand loyalty."
+  },
+  {
+    name: "Bugatti",
+    country: "France",
+    founded: 1909,
+    founder: "Ettore Bugatti",
+    lede: "An Italian-born engineer building cars in France, chasing a single obsession: the fastest, most extravagant machine possible.",
+    history: [
+      "Ettore Bugatti, born in Milan to a family of artists and designers, founded his automobile company in Molsheim, in the Alsace region of France, in 1909. From the start, Bugatti's cars were engineering showcases as much as transportation — ornate, mechanically intricate, and built with little regard for cost.",
+      "The Type 35, introduced in 1924, became one of the most successful racing cars in history, winning over a thousand races. The Type 41 Royale of the late 1920s represented Bugatti at its most extravagant — a car so large and expensive that only a handful were ever sold, even to European royalty.",
+      "The original company folded after Ettore's death and the disruptions of World War II. The Bugatti name was revived by Volkswagen Group in 1998, which invested enormously to produce the Veyron (2005) — at launch, the fastest production car in the world — reestablishing Bugatti as the benchmark for extreme performance and price."
+    ],
+    models: [
+      { name: "Type 35", desc: "1924 — one of the most race-winning cars ever built" },
+      { name: "Veyron", desc: "2005 — broke the 400 km/h production car barrier" },
+      { name: "Chiron", desc: "Successor to the Veyron, pushing performance further still" }
+    ],
+    defines: "<strong>What defines it:</strong> Uncompromising extremity — of speed, price, and engineering — with a French-Italian heritage rooted in both racing and aristocratic excess."
+  },
+  {
+    name: "McLaren",
+    country: "United Kingdom",
+    founded: 1963,
+    founder: "Bruce McLaren",
+    lede: "A Formula 1 team first, decades before it ever sold a road car to the public.",
+    history: [
+      "New Zealander Bruce McLaren founded his racing team in 1963 while still competing as an F1 driver himself. McLaren Racing quickly became one of Formula 1's most successful teams, though Bruce died testing a car in 1970 and never saw the company's full rise.",
+      "McLaren's road-car ambitions began seriously with the McLaren F1 in 1992, a hand-built hypercar with a central driving position and a naturally aspirated V12 that held the production car speed record for years. It was less a commercial venture than a demonstration of what the racing team's engineers could do when unconstrained.",
+      "McLaren Automotive, the dedicated road-car division, launched in 2010 with the MP4-12C, beginning a sustained push into series production. Unlike most rivals, McLaren's road cars are still explicitly positioned as extensions of its motorsport engineering, built using carbon-fiber tub construction derived directly from F1 practice."
+    ],
+    models: [
+      { name: "F1", desc: "1992 — held the production car speed record for years" },
+      { name: "P1", desc: "A hybrid hypercar built to rival the Ferrari LaFerrari" },
+      { name: "720S", desc: "A benchmark for the modern carbon-tub supercar segment" }
+    ],
+    defines: "<strong>What defines it:</strong> Motorsport-derived carbon-fiber construction, a Formula 1 pedigree older than its road-car business, and engineering-first design philosophy."
+  },
+  {
+    name: "Rolls-Royce",
+    country: "United Kingdom",
+    founded: 1904,
+    founder: "Charles Rolls & Henry Royce",
+    lede: "A partnership between a salesman and an engineer produced what would become the standard-bearer for automotive luxury.",
+    history: [
+      "Charles Rolls, an aristocratic car dealer, and Henry Royce, a self-taught engineer obsessed with mechanical perfection, formed their partnership in 1904 after Rolls agreed to sell every car Royce could build. The company's reputation for silence, smoothness, and build quality was established almost immediately — the Silver Ghost, launched in 1907, was famously advertised as the 'best car in the world.'",
+      "Rolls-Royce built its identity on bespoke craftsmanship rather than performance, with each car historically finished to the individual specification of its owner. The brand also became a major aero-engine manufacturer during both World Wars, a business that eventually split entirely from the car division in the 1970s amid financial difficulty.",
+      "BMW acquired the rights to the Rolls-Royce automotive brand in 1998 (a complex separation from Volkswagen, which acquired the separate Bentley marque and the factory). Under BMW, Rolls-Royce has continued to emphasize handbuilt luxury, commissioning fully bespoke one-off vehicles for its wealthiest clients."
+    ],
+    models: [
+      { name: "Silver Ghost", desc: "1907 — advertised as 'the best car in the world'" },
+      { name: "Phantom", desc: "The brand's flagship, in continuous production since 1925" },
+      { name: "Spectre", desc: "Rolls-Royce's first fully electric production car" }
+    ],
+    defines: "<strong>What defines it:</strong> Bespoke handcrafted luxury, the Spirit of Ecstasy hood ornament, and a founding promise of building 'the best car in the world.'"
+  },
+  {
+    name: "Bentley",
+    country: "United Kingdom",
+    founded: 1919,
+    founder: "W.O. Bentley",
+    lede: "Built to be fast enough to win Le Mans and comfortable enough to drive there — a rare combination that still defines the brand.",
+    history: [
+      "Walter Owen Bentley founded his company in 1919 with a stated aim of building 'a good car, a fast car, the best in class.' Bentley's early cars were both raced and driven on the road, with the company's team of drivers — nicknamed the 'Bentley Boys' — winning the 24 Hours of Le Mans five times between 1924 and 1930.",
+      "Financial troubles during the Great Depression forced Bentley into a takeover by Rolls-Royce in 1931, and for decades afterward Bentleys were largely re-badged, mechanically similar versions of Rolls-Royce models, distinguished mainly by a sportier character and different grille.",
+      "When Rolls-Royce and Bentley split ownership in 1998, Volkswagen Group acquired Bentley outright, investing heavily to re-establish it as a distinct marque emphasizing performance alongside luxury — a return to W.O. Bentley's original vision rather than a Rolls-Royce derivative."
+    ],
+    models: [
+      { name: "Blower Bentley", desc: "1920s — supercharged Le Mans racer and road car" },
+      { name: "Continental GT", desc: "The modern flagship blending grand touring speed and comfort" },
+      { name: "Bentayga", desc: "Bentley's first SUV, launched in 2015" }
+    ],
+    defines: "<strong>What defines it:</strong> The 'winged B' badge, a Le Mans racing heritage, and a philosophy of combining genuine performance with handcrafted luxury."
+  },
+  {
+    name: "Maserati",
+    country: "Italy",
+    founded: 1914,
+    founder: "The Maserati Brothers",
+    lede: "Founded by a family of engineers and racers, forever linked to a trident borrowed from a fountain in Bologna.",
+    history: [
+      "Six Maserati brothers — Carlo, Bindo, Alfieri, Mario, Ettore, and Ernesto — were collectively involved in founding and running the company, established in Bologna in 1914. Alfieri Maserati, the driving force behind the early cars, both designed and raced them, and the brand's trident logo was reportedly inspired by the Fountain of Neptune in Bologna's central square, suggested by Mario, the artist of the family.",
+      "Maserati built a strong racing reputation through the 1930s, including Grand Prix victories, before the surviving brothers sold the company in 1937 to the Orsi family, who shifted focus increasingly toward road cars while maintaining a racing program. The brand's road cars developed a reputation for combining Italian styling with genuine performance.",
+      "Ownership passed through Citroën and later into the Fiat group (and eventually Stellantis), with the brand periodically repositioned between mainstream luxury and more exclusive performance territory. Maserati has always sat in a distinctive middle ground — more accessible than Ferrari, more overtly sporting than typical luxury sedans."
+    ],
+    models: [
+      { name: "3500 GT", desc: "1957 — Maserati's first major commercial success" },
+      { name: "Ghibli", desc: "A grand tourer nameplate reused across generations" },
+      { name: "MC20", desc: "A modern mid-engine supercar marking a performance revival" }
+    ],
+    defines: "<strong>What defines it:</strong> The trident emblem, Italian styling with a sportier, more understated edge than Ferrari, and a long history of racing-derived engineering."
+  },
+  {
+    name: "Mercedes-AMG",
+    country: "Germany",
+    founded: 1967,
+    founder: "Hans Werner Aufrecht & Erhard Melcher",
+    lede: "Started as an independent tuning shop in a garage, decades before Mercedes-Benz folded it into the mothership.",
+    history: [
+      "Hans Werner Aufrecht and Erhard Melcher founded AMG in 1967 in Großaspach, Germany — the name derived from their initials plus their hometown. Initially an independent engineering and racing operation, AMG built its reputation modifying and racing Mercedes-Benz vehicles, most famously the 300 SEL 6.8 'Red Pig' that won its class at the 1971 Spa 24 Hours.",
+      "Through the 1970s and 80s, AMG operated as an outside tuner, building extensively modified Mercedes models for customers who wanted more performance than the factory offered. The relationship with Mercedes-Benz grew closer over time, evolving from informal collaboration to an official partnership.",
+      "Mercedes-Benz acquired a majority stake in AMG in 1999 and full ownership by 2005, transforming it from an external tuner into the brand's official in-house performance division. AMG-badged models are now built with dedicated engineering teams and, for its V8 engines, a 'one man, one engine' handbuilt assembly tradition maintained even at scale."
+    ],
+    models: [
+      { name: "300 SEL 6.8 'Red Pig'", desc: "1971 — the race car that established AMG's reputation" },
+      { name: "C63 AMG", desc: "A benchmark performance sedan across several generations" },
+      { name: "One (Project ONE)", desc: "A hypercar using genuine Formula 1 hybrid powertrain technology" }
+    ],
+    defines: "<strong>What defines it:</strong> Handbuilt performance engines with signature plaques bearing the builder's name, and an origin as an independent tuner rather than a factory division."
+  },
+  {
+    name: "BMW M",
+    country: "Germany",
+    founded: 1972,
+    founder: "BMW Motorsport GmbH",
+    lede: "Formed to manage BMW's racing program, M division became shorthand worldwide for the sharpest version of any BMW.",
+    history: [
+      "BMW Motorsport GmbH was established in 1972 to consolidate BMW's various racing efforts, including touring cars and Formula 2, under one division. The 'M' badge first reached the public on the M1 in 1978 — BMW's only mid-engine supercar, developed with input from Lamborghini before that partnership dissolved.",
+      "The division's defining moment came with the original M5 in 1984 and the E30 M3 in 1986, both of which established the template still followed today: taking a mainstream BMW body and fitting it with a race-bred engine and chassis upgrades, creating cars usable daily yet capable on track.",
+      "M division expanded from producing standalone models to badging performance variants across nearly the entire BMW lineup, including, more recently, SUVs — a shift that has generated debate among enthusiasts about whether the M badge has been diluted by broader application, even as it has become commercially central to BMW's identity."
+    ],
+    models: [
+      { name: "M1", desc: "1978 — BMW's only mid-engine supercar, developed with Lamborghini input" },
+      { name: "E30 M3", desc: "1986 — built originally to homologate BMW for touring car racing" },
+      { name: "M5", desc: "The template for the modern high-performance luxury sedan" }
+    ],
+    defines: "<strong>What defines it:</strong> Race-bred engineering applied to everyday BMW models, the tricolor M stripe, and a reputation for balanced, driver-focused performance."
+  },
+  {
+    name: "Audi Sport",
+    country: "Germany",
+    founded: 1983,
+    founder: "quattro GmbH",
+    lede: "Built around a single technological breakthrough — all-wheel drive traction that rewrote the rules of rally racing.",
+    history: [
+      "Audi's performance division traces its roots to the development of the quattro all-wheel-drive system, introduced on the Audi Quattro road car in 1980. The system, adapted from a military vehicle Audi engineers had tested, proved transformative in rallying, giving Audi a traction advantage that dominated the World Rally Championship in the early 1980s.",
+      "quattro GmbH was formally established in 1983 to develop performance and specialty models, eventually becoming the umbrella for Audi's high-performance 'RS' and 'S' badged vehicles. The division was rebranded Audi Sport GmbH in 2016 to better reflect its broadened role across the model lineup.",
+      "Audi has also built an extensive endurance racing record, particularly at Le Mans, where its diesel and hybrid prototypes won repeatedly through the 2000s and 2010s — reinforcing the connection between the brand's motorsport program and the RS-badged road cars that borrow its engineering lessons."
+    ],
+    models: [
+      { name: "Quattro", desc: "1980 — introduced permanent all-wheel drive to rallying and road cars" },
+      { name: "RS2 Avant", desc: "1994 — co-developed with Porsche, widely credited with starting the 'super wagon' category" },
+      { name: "R8", desc: "Audi's mid-engine supercar, sharing its platform with the Lamborghini Huracán" }
+    ],
+    defines: "<strong>What defines it:</strong> The quattro all-wheel-drive system, a rally-racing heritage, and RS-badged wagons and sedans that blend everyday usability with serious performance."
+  },
+  {
+    name: "Jaguar",
+    country: "United Kingdom",
+    founded: 1935,
+    founder: "William Lyons",
+    lede: "Built its reputation on a single principle its founder repeated for decades: 'grace, space, and pace.'",
+    history: [
+      "William Lyons founded the Swallow Sidecar Company in 1922, initially building motorcycle sidecars and coachwork before moving into complete cars. The company was renamed Jaguar in 1945, partly to distance itself from the 'SS' initials, which had taken on unwelcome associations during the war.",
+      "The Jaguar E-Type, launched in 1961, became one of the most celebrated car designs of the 20th century — Enzo Ferrari reportedly called it 'the most beautiful car ever made.' It combined a low, sweeping shape with genuine performance at a fraction of the price of Italian rivals, embodying Lyons's stated philosophy of 'grace, space, and pace.'",
+      "Jaguar has passed through several ownership changes, including periods under British Leyland, Ford, and, since 2008, India's Tata Motors. The brand has more recently undertaken a significant repositioning, moving toward electric vehicles and a substantially reimagined design language aimed at a new luxury audience."
+    ],
+    models: [
+      { name: "E-Type", desc: "1961 — called 'the most beautiful car ever made' by Enzo Ferrari" },
+      { name: "XJ", desc: "Jaguar's long-running luxury sedan flagship" },
+      { name: "F-Type", desc: "A modern sports car continuing the E-Type's spirit" }
+    ],
+    defines: "<strong>What defines it:</strong> Sweeping, sensuous British design, the 'leaper' cat emblem, and a founding philosophy prioritizing beauty alongside performance."
+  },
+  {
+    name: "Lexus",
+    country: "Japan",
+    founded: 1989,
+    founder: "Toyota Motor Corporation",
+    lede: "Created almost overnight by Toyota with a single directive to its engineers: build a car better than Mercedes-Benz.",
+    history: [
+      "Toyota launched Lexus in 1989 after a secretive multi-year development program internally known as the 'F1 project,' with the explicit goal of building a luxury sedan that could out-engineer the German establishment. The first model, the LS 400, stunned the industry with its refinement and near-silent cabin, undercutting rivals substantially on price.",
+      "Lexus built its early reputation on reliability and customer service as much as engineering — a deliberate contrast to European luxury brands, which at the time had mixed reputations for dependability. This approach helped Lexus become the best-selling luxury auto brand in the United States within just over a decade of launch.",
+      "In more recent years, Lexus has pushed to build a more distinct performance and design identity through its F-badged performance models and the striking, controversial 'spindle grille' design language, moving away from its earlier image as a purely comfort-oriented brand."
+    ],
+    models: [
+      { name: "LS 400", desc: "1989 — the launch model that redefined expectations for reliability in luxury cars" },
+      { name: "LFA", desc: "A limited-run V10 supercar showcasing Lexus's engineering ambitions" },
+      { name: "IS F / RC F", desc: "Performance-badged models competing with German rivals' M and AMG cars" }
+    ],
+    defines: "<strong>What defines it:</strong> Engineering-driven refinement, a reputation for reliability rare among luxury marques, and an origin built specifically to challenge German dominance."
+  },
+  {
+    name: "Koenigsegg",
+    country: "Sweden",
+    founded: 1994,
+    founder: "Christian von Koenigsegg",
+    lede: "One man's childhood dream, chased with almost no outside capital, into one of the fastest production cars ever built.",
+    history: [
+      "Christian von Koenigsegg founded his company in 1994 at just 22 years old, inspired by a Pagani-esque ambition to build the ultimate sports car from Sweden — a country with no prior tradition of exotic car manufacturing. It took nearly eight years of development before the first production car, the CC8S, appeared in 2002.",
+      "Unlike most low-volume supercar makers, Koenigsegg has pursued radical in-house engineering rather than relying on outside suppliers, developing proprietary technologies including its own camshaft-less engine system and carbon-fiber wheel designs. This self-sufficient approach has made the company a frequent record-setter for production car top speed.",
+      "Koenigsegg remains privately held and family-controlled, producing only a handful of cars per year, each customized extensively for individual buyers. The brand has become a symbol of small-scale, engineering-obsessed manufacturing succeeding against far larger, better-funded rivals."
+    ],
+    models: [
+      { name: "CCX", desc: "The first Koenigsegg fully engineered to meet U.S. regulations" },
+      { name: "Agera RS", desc: "Set a production car top speed record of over 277 mph in 2017" },
+      { name: "Jesko", desc: "Named after the founder's father, pushing aerodynamic and power extremes further" }
+    ],
+    defines: "<strong>What defines it:</strong> Independent Swedish engineering built almost entirely in-house, extreme top-speed records, and hand-built exclusivity at a scale of only dozens of cars per year."
+  },
+  {
+    name: "Pagani",
+    country: "Italy",
+    founded: 1992,
+    founder: "Horacio Pagani",
+    lede: "An Argentine engineer who once worked under Lamborghini left to build cars as sculpture — treating carbon fiber as an art medium.",
+    history: [
+      "Horacio Pagani emigrated from Argentina to Italy in 1982 specifically to work in the supercar industry, eventually joining Lamborghini, where he worked on composite materials and the Countach Evoluzione concept. Frustrated by Lamborghini's reluctance to invest further in carbon-fiber technology, he left in 1991 to found his own composites company, and later, Pagani Automobili in 1992.",
+      "It took Pagani over a decade of independent development, largely funded through his composites consultancy work for other manufacturers, before releasing his first car, the Zonda, in 1999. The car was named after a South American wind and became known as much for its intricate, jewel-like detailing as for its performance.",
+      "Pagani has remained a tiny, family-run operation producing only a handful of cars annually, each one extensively customized and built with an emphasis on visible, sculptural engineering — exposed carbon weave, exposed gear linkages, and finely finished mechanical details treated as aesthetic features rather than hidden components."
+    ],
+    models: [
+      { name: "Zonda", desc: "1999 — Pagani's debut model, in production in various forms for over 15 years" },
+      { name: "Huayra", desc: "Named after a Andean wind god, its successor flagship hypercar" },
+      { name: "Utopia", desc: "A more analog, driver-focused model reacting against automation trends" }
+    ],
+    defines: "<strong>What defines it:</strong> Hand-finished, sculptural engineering treated as art, extremely low production volumes, and a founder-driven, uncompromising design philosophy."
+  }
+];
+
+let currentIndex = 0;
+
+const els = {
+  brandList: document.getElementById('brandList'),
+  odYear: document.getElementById('odYear'),
+  bName: document.getElementById('bName'),
+  bMeta: document.getElementById('bMeta'),
+  bLede: document.getElementById('bLede'),
+  bHistory: document.getElementById('bHistory'),
+  bModels: document.getElementById('bModels'),
+  bDefines: document.getElementById('bDefines')
+};
+
+function renderSidebar() {
+  els.brandList.innerHTML = '';
+  BRANDS.forEach((b, i) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.textContent = b.name;
+    btn.className = i === currentIndex ? 'active' : '';
+    btn.onclick = () => selectBrand(i);
+    li.appendChild(btn);
+    els.brandList.appendChild(li);
+  });
+}
+
+function selectBrand(i) {
+  currentIndex = i;
+  renderSidebar();
+  renderBrand();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderBrand() {
+  const b = BRANDS[currentIndex];
+  els.odYear.textContent = b.founded;
+  els.bName.textContent = b.name;
+  els.bMeta.innerHTML = `<span>${b.country}</span><span>Founded ${b.founded}</span><span>${b.founder}</span>`;
+  els.bLede.textContent = b.lede;
+  els.bHistory.innerHTML = b.history.map(p => `<p>${p}</p>`).join('');
+  els.bModels.innerHTML = b.models.map(m =>
+    `<div class="model-card"><div class="model-name">${m.name}</div><div class="model-desc">${m.desc}</div></div>`
+  ).join('');
+  els.bDefines.innerHTML = b.defines;
+}
+
+renderSidebar();
+renderBrand();
+</script>
+</body>
+</html>
